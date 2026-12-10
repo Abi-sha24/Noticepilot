@@ -1,0 +1,189 @@
+{
+  "mode": "fake",
+  "model": "FakeExtractor",
+  "total": 30,
+  "correct": 30,
+  "accuracy": 1.0,
+  "rows": [
+    {
+      "message_id": "<notice-01@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-02@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-03@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-04@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-05@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-06@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-07@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-08@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-09@example.edu>",
+      "expected": "ineligible",
+      "actual": "ineligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-10@example.edu>",
+      "expected": "ineligible",
+      "actual": "ineligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-11@example.edu>",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-12@example.edu>",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-13@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-14@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-15@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-16@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-17@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-18@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-19@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-20@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-21@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-22@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-23@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-24@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-25@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-26@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-27@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-28@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-29@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    },
+    {
+      "message_id": "<notice-30@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true
+    }
+  ]
+}

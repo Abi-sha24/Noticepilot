@@ -1,0 +1,14 @@
+name: Student
+branch: CSE
+degree: B.Tech
+graduation_year: 2027
+cgpa: 7.8
+tenth_percent: 80.0
+twelfth_percent: 75.0
+backlogs: 0
+skills:
+  - python
+  - sql
+blocked_companies: []
+phone: ""
+student_id: ""

@@ -1,0 +1,11 @@
+From: college@example.edu
+To: student@example.edu
+Subject: College Notice 29
+Message-ID: <notice-29@example.edu>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Company: Sample Company 29
+Deadline: 19/06/2027
+Eligible branches: CSE

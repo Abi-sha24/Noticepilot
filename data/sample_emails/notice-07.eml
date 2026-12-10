@@ -1,0 +1,12 @@
+From: college@example.edu
+To: student@example.edu
+Subject: Placement Drive - Example Corp
+Message-ID: <notice-07@example.edu>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Company: Example Corp
+Eligible branches: CSE, IT
+Deadline: 20/06/2027
+Duplicate notice for testing.
