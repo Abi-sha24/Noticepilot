@@ -95,35 +95,69 @@ class GmailSource:
     def get_messages(self) -> list[EmailMessage]:
         service = self.authenticate()
         query = f'label:"{self.settings.gmail_label}" -label:TRASH'
-        response = service.users().messages().list(userId="me", q=query).execute()
         messages: list[EmailMessage] = []
-        for item in response.get("messages", []):
-            data = service.users().messages().get(userId="me", id=item["id"], format="full").execute()
-            payload = data.get("payload", {})
-            headers = {h["name"].lower(): h["value"] for h in payload.get("headers", [])}
-            body_parts: list[str] = []
-            attachment_parts: list[str] = []
+        page_token = None
+        while True:
+            response = service.users().messages().list(
+                userId="me", q=query, pageToken=page_token
+            ).execute()
+            for item in response.get("messages", []):
+                data = service.users().messages().get(
+                    userId="me", id=item["id"], format="full"
+                ).execute()
+                payload = data.get("payload", {})
+                headers = {h["name"].lower(): h["value"] for h in payload.get("headers", [])}
+                body_parts: list[str] = []
+                attachment_parts: list[str] = []
 
-            def walk(part):
-                mime_type = part.get("mimeType", "")
-                body = part.get("body", {})
-                data64 = body.get("data")
-                if data64:
-                    import base64
-                    decoded = base64.urlsafe_b64decode(data64 + "=" * (-len(data64) % 4)).decode("utf-8", "replace")
-                    if mime_type == "text/plain":
-                        body_parts.append(decoded)
-                    elif mime_type == "application/pdf":
-                        attachment_parts.append("PDF attachment: text extraction not available")
-                for child in part.get("parts", []):
-                    walk(child)
+                def walk(part):
+                    mime_type = part.get("mimeType", "")
+                    body = part.get("body", {})
+                    data64 = body.get("data")
+                    if data64:
+                        import base64
+                        decoded = base64.urlsafe_b64decode(
+                            data64 + "=" * (-len(data64) % 4)
+                        )
+                        if mime_type == "text/plain":
+                            body_parts.append(decoded.decode("utf-8", "replace"))
+                        elif mime_type == "application/pdf":
+                            try:
+                                from io import BytesIO
+                                from pypdf import PdfReader
+                                reader = PdfReader(BytesIO(decoded))
+                                attachment_parts.append("\n".join(page.extract_text() or "" for page in reader.pages))
+                            except Exception as exc:
+                                attachment_parts.append(f"PDF extraction failed ({type(exc).__name__})")
+                    attachment_id = body.get("attachmentId")
+                    filename = part.get("filename", "")
+                    if mime_type == "application/pdf" and attachment_id:
+                        try:
+                            attachment = service.users().messages().attachments().get(
+                                userId="me", messageId=data["id"], id=attachment_id
+                            ).execute()
+                            import base64
+                            from io import BytesIO
+                            from pypdf import PdfReader
+                            encoded = attachment.get("data", "")
+                            pdf_bytes = base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4))
+                            reader = PdfReader(BytesIO(pdf_bytes))
+                            text = "\n".join(page.extract_text() or "" for page in reader.pages)
+                            attachment_parts.append(f"Attachment {filename}:\n{text}")
+                        except Exception as exc:
+                            attachment_parts.append(f"Attachment {filename}: PDF extraction failed ({type(exc).__name__})")
+                    for child in part.get("parts", []):
+                        walk(child)
 
-            walk(payload)
-            messages.append(EmailMessage(
-                message_id=data["id"],
-                subject=headers.get("subject", ""),
-                sender=headers.get("from", ""),
-                body_text="\n".join(body_parts),
-                attachment_text="\n".join(attachment_parts),
-            ))
+                walk(payload)
+                messages.append(EmailMessage(
+                    message_id=data["id"],
+                    subject=headers.get("subject", ""),
+                    sender=headers.get("from", ""),
+                    body_text="\n".join(body_parts),
+                    attachment_text="\n".join(attachment_parts),
+                ))
+            page_token = response.get("nextPageToken")
+            if not page_token:
+                break
         return messages

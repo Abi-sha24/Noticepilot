@@ -1,16 +1,18 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .audit import AuditLog
 from .config import Settings, load_profile
 from .db import Database
-from .email_source import GmailSource, load_eml_directory
+from .email_source import EmailMessage, GmailSource, load_eml_directory
 from .extractor import FakeExtractor, GeminiExtractor
-from .models import NoticeResult
+from .models import NoticeDecision, NoticeResult
 from .router import NoticeRouter
 from .safety import is_authorized_chat
 from .telegram_bot import FakeTelegramClient, TelegramClient
@@ -24,15 +26,16 @@ def process_message(db: Database, profile, extractor, router, message) -> Notice
     notice = extractor.extract(message.text)
     valid, validation_reason = validate_notice(notice, message.text)
     if not valid:
-        from .models import NoticeDecision
         notice_id = db.save_pending(message.message_id, notice.model_dump(mode="json"), validation_reason)
         router.telegram.send_sync(f"Approval required for notice {notice_id}: {validation_reason}. Reply Approve, Edit, or Reject.")
         db.mark_processed(message.message_id, "pending", notice.model_dump(mode="json"))
         router.audit.record("pending", message_id=message.message_id, reason=validation_reason)
+        router.last_action = "approval_request_only"
         return NoticeResult(message_id=message.message_id, extracted=notice, decision=NoticeDecision.UNCLEAR, reason=validation_reason)
     prompt_injection = detect_prompt_injection(message.text)
     decision_value = router.route(message.message_id, notice, prompt_injection)
-    from .models import NoticeDecision
+    if decision_value == "duplicate":
+        return NoticeResult(message_id=message.message_id, extracted=notice, decision=NoticeDecision.UNCLEAR, reason="Duplicate: no action")
     return NoticeResult(message_id=message.message_id, extracted=notice, decision=NoticeDecision(decision_value), reason="Processed")
 
 
@@ -50,9 +53,28 @@ def demo() -> int:
     directory = Path("data/sample_emails")
     messages = list(load_eml_directory(directory))
     results = []
+    demo_rows = []
     for message in messages:
         if not db.is_processed(message.message_id):
-            results.append(process_message(db, profile, extractor, router, message))
+            result = process_message(db, profile, extractor, router, message)
+            results.append(result)
+            demo_rows.append({
+                "message_id": message.message_id,
+                "subject": message.subject,
+                "decision": result.decision.value,
+                "reason": result.reason,
+                "action": router.last_action,
+            })
+
+    demo_run = {
+        "mode": "Demo: fake services",
+        "new_notices": len(results),
+        "sheet_rows": len(fake_sheets.rows),
+        "calendar_events": len(fake_calendar.events),
+        "telegram_alerts": len(fake_telegram.messages),
+        "rows": demo_rows,
+    }
+    Path("data/demo_run.json").write_text(json.dumps(demo_run, indent=2), encoding="utf-8")
 
     print(f"NoticePilot demo complete: {len(results)} new notices")
     print(f"Sheet rows: {len(fake_sheets.rows)}")
@@ -60,6 +82,8 @@ def demo() -> int:
     print(f"Telegram messages: {len(fake_telegram.messages)}")
     for alert in fake_telegram.messages:
         print(f"  {alert}")
+    for row in demo_rows:
+        print(f"  {row['message_id']} | {row['decision']} | {row['action']} | {row['subject']}")
     return 0
 
 
@@ -101,13 +125,39 @@ def run() -> int:
     def poll() -> None:
         for message in gmail.get_messages():
             if not db.is_processed(message.message_id):
-                process_message(db, profile, extractor, router, message)
+                try:
+                    process_message(db, profile, extractor, router, message)
+                except Exception as exc:
+                    db.enqueue_failed(message.message_id, "process_notice", {
+                        "subject": message.subject,
+                        "sender": message.sender,
+                        "body_text": message.body_text,
+                        "attachment_text": message.attachment_text,
+                    }, str(exc))
+        for failed in db.list_failed():
+            try:
+                payload = json.loads(failed["payload"])
+                retry_message = EmailMessage(
+                    message_id=failed["message_id"],
+                    subject=payload["subject"],
+                    sender=payload["sender"],
+                    body_text=payload["body_text"],
+                    attachment_text=payload["attachment_text"],
+                )
+                process_message(db, profile, extractor, router, retry_message)
+                db.remove_failed(failed["id"])
+            except Exception as exc:
+                db.increment_failed_attempt(failed["id"], str(exc))
 
     def summary() -> None:
-        # A concise summary of notices stored by the last poll.
-        telegram.send_sync("NoticePilot daily summary: check the Sheet for deadlines in the next 3 days.")
+        now = datetime.now(timezone.utc)
+        upcoming = db.list_upcoming_deadlines(now, now + timedelta(days=3))
+        lines = [f"NoticePilot: {len(upcoming)} deadline(s) in the next 3 days"]
+        lines.extend(f"- {row['title']}: {row['deadline']}" for row in upcoming)
+        telegram.send_sync("\n".join(lines))
 
     poll()
+    telegram.start_listener(db, router)
     scheduler = NoticeScheduler(poll, summary, settings.timezone)
     scheduler.start()
     print("NoticePilot running. Press Ctrl+C to stop.")

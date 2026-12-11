@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS processed_emails (
 );
 CREATE TABLE IF NOT EXISTS notice_rows (
     message_id TEXT PRIMARY KEY,
+    source_key TEXT,
     fingerprint TEXT NOT NULL,
     sheet_row INTEGER,
     calendar_event_id TEXT,
@@ -62,6 +63,9 @@ class Database:
     def _initialize(self) -> None:
         with self._connect() as connection:
             connection.executescript(SCHEMA)
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(notice_rows)").fetchall()}
+            if "source_key" not in columns:
+                connection.execute("ALTER TABLE notice_rows ADD COLUMN source_key TEXT")
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
@@ -88,26 +92,37 @@ class Database:
 
     def upsert_notice(self, message_id: str, fingerprint: str, title: str, deadline: str | None,
                       status: str, reason: str, sheet_row: int | None = None,
-                      calendar_event_id: str | None = None) -> None:
+                      calendar_event_id: str | None = None, source_key: str | None = None) -> None:
         now = datetime.now(timezone.utc).isoformat()
         with self.transaction() as connection:
             existing = connection.execute(
-                "SELECT sheet_row, calendar_event_id FROM notice_rows WHERE message_id = ?", (message_id,) 
+                "SELECT message_id, sheet_row, calendar_event_id FROM notice_rows WHERE message_id = ?", (message_id,) 
             ).fetchone()
+            if not existing and source_key:
+                existing = connection.execute(
+                    "SELECT message_id, sheet_row, calendar_event_id FROM notice_rows WHERE source_key = ?", (source_key,) 
+                ).fetchone()
             if existing:
+                canonical_id = existing["message_id"]
                 sheet_row = sheet_row if sheet_row is not None else existing["sheet_row"]
                 calendar_event_id = calendar_event_id if calendar_event_id is not None else existing["calendar_event_id"]
+            else:
+                canonical_id = message_id
             connection.execute(
-                "INSERT INTO notice_rows(message_id,fingerprint,sheet_row,calendar_event_id,title,deadline,status,reason,updated_at) "
-                "VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(message_id) DO UPDATE SET "
-                "fingerprint=excluded.fingerprint,sheet_row=excluded.sheet_row,calendar_event_id=excluded.calendar_event_id," 
+                "INSERT INTO notice_rows(message_id,source_key,fingerprint,sheet_row,calendar_event_id,title,deadline,status,reason,updated_at) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(message_id) DO UPDATE SET "
+                "source_key=excluded.source_key,fingerprint=excluded.fingerprint,sheet_row=excluded.sheet_row,calendar_event_id=excluded.calendar_event_id," 
                 "title=excluded.title,deadline=excluded.deadline,status=excluded.status,reason=excluded.reason,updated_at=excluded.updated_at",
-                (message_id, fingerprint, sheet_row, calendar_event_id, title, deadline, status, reason, now),
+                (canonical_id, source_key, fingerprint, sheet_row, calendar_event_id, title, deadline, status, reason, now),
             )
 
     def get_notice(self, message_id: str) -> sqlite3.Row | None:
         with self._connect() as connection:
             return connection.execute("SELECT * FROM notice_rows WHERE message_id = ?", (message_id,)).fetchone()
+
+    def get_notice_by_source(self, source_key: str) -> sqlite3.Row | None:
+        with self._connect() as connection:
+            return connection.execute("SELECT * FROM notice_rows WHERE source_key = ?", (source_key,)).fetchone()
 
     def save_pending(self, message_id: str, notice_json: dict, reason: str) -> int:
         now = datetime.now(timezone.utc).isoformat()
@@ -144,6 +159,23 @@ class Database:
     def list_failed(self) -> list[sqlite3.Row]:
         with self._connect() as connection:
             return connection.execute("SELECT * FROM failed_queue ORDER BY id").fetchall()
+
+    def list_upcoming_deadlines(self, now: datetime, horizon: datetime) -> list[sqlite3.Row]:
+        now_text = now.isoformat()
+        horizon_text = horizon.isoformat()
+        with self._connect() as connection:
+            return connection.execute(
+                "SELECT title, deadline, status FROM notice_rows WHERE deadline IS NOT NULL AND deadline >= ? AND deadline <= ? ORDER BY deadline",
+                (now_text, horizon_text),
+            ).fetchall()
+
+    def increment_failed_attempt(self, failed_id: int, error: str) -> None:
+        now = datetime.now(timezone.utc).isoformat()
+        with self.transaction() as connection:
+            connection.execute(
+                "UPDATE failed_queue SET attempts=attempts+1,error=?,next_attempt_at=?,updated_at=? WHERE id=?",
+                (error, now, now, failed_id),
+            )
 
     def remove_failed(self, failed_id: int) -> None:
         with self.transaction() as connection:

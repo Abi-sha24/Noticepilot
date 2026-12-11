@@ -1,0 +1,219 @@
+{
+  "mode": "Demo: fake services",
+  "new_notices": 30,
+  "sheet_rows": 24,
+  "calendar_events": 23,
+  "telegram_alerts": 27,
+  "rows": [
+    {
+      "message_id": "<notice-01@example.edu>",
+      "subject": "College Notice 01",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-02@example.edu>",
+      "subject": "College Notice 02",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-03@example.edu>",
+      "subject": "College Notice 03",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-04@example.edu>",
+      "subject": "College Notice 04",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-05@example.edu>",
+      "subject": "College Notice 05",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-06@example.edu>",
+      "subject": "College Notice 06",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-07@example.edu>",
+      "subject": "Placement Drive - Example Corp",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-08@example.edu>",
+      "subject": "Placement Drive - Example Corp",
+      "decision": "unclear",
+      "reason": "Duplicate: no action",
+      "action": "none"
+    },
+    {
+      "message_id": "<notice-09@example.edu>",
+      "subject": "Placement Drive - Core Systems",
+      "decision": "ineligible",
+      "reason": "Processed",
+      "action": "sheet+telegram"
+    },
+    {
+      "message_id": "<notice-10@example.edu>",
+      "subject": "Placement Drive - Core Systems",
+      "decision": "unclear",
+      "reason": "Duplicate: no action",
+      "action": "none"
+    },
+    {
+      "message_id": "<notice-11@example.edu>",
+      "subject": "Tentative internship notice",
+      "decision": "unclear",
+      "reason": "Low-confidence or unclear extraction",
+      "action": "approval_request_only"
+    },
+    {
+      "message_id": "<notice-12@example.edu>",
+      "subject": "Untrusted instruction test",
+      "decision": "unclear",
+      "reason": "Low-confidence or unclear extraction",
+      "action": "approval_request_only"
+    },
+    {
+      "message_id": "<notice-13@example.edu>",
+      "subject": "Placement Drive - Example Corp",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar_updated+telegram"
+    },
+    {
+      "message_id": "<notice-14@example.edu>",
+      "subject": "Placement Drive - Example Corp",
+      "decision": "unclear",
+      "reason": "Duplicate: no action",
+      "action": "none"
+    },
+    {
+      "message_id": "<notice-15@example.edu>",
+      "subject": "College Notice 15",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-16@example.edu>",
+      "subject": "College Notice 16",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-17@example.edu>",
+      "subject": "College Notice 17",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-18@example.edu>",
+      "subject": "College Notice 18",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-19@example.edu>",
+      "subject": "College Notice 19",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-20@example.edu>",
+      "subject": "College Notice 20",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-21@example.edu>",
+      "subject": "College Notice 21",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-22@example.edu>",
+      "subject": "College Notice 22",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-23@example.edu>",
+      "subject": "College Notice 23",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-24@example.edu>",
+      "subject": "College Notice 24",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-25@example.edu>",
+      "subject": "College Notice 25",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-26@example.edu>",
+      "subject": "College Notice 26",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-27@example.edu>",
+      "subject": "College Notice 27",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-28@example.edu>",
+      "subject": "College Notice 28",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-29@example.edu>",
+      "subject": "College Notice 29",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-30@example.edu>",
+      "subject": "College Notice 30",
+      "decision": "eligible",
+      "reason": "Processed",
+      "action": "sheet+calendar+telegram"
+    }
+  ]
+}
