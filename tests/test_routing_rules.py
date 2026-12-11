@@ -59,14 +59,34 @@ def test_changed_deadline_updates_existing_row_and_event(tmp_path):
     assert canonical["deadline"] == "2027-06-25T00:00:00"
 
 
-def test_ineligible_has_sheet_and_telegram_only(tmp_path):
+def test_ineligible_has_sheet_only(tmp_path):
     db, sheets, calendar, telegram, router = make_router(tmp_path)
     item = notice(branches=["Mechanical"])
     assert router.route("message-1", item) == "ineligible"
     assert len(sheets.rows) == 1
     assert len(calendar.events) == 0
+    assert len(telegram.messages) == 0
+    assert router.last_action == "sheet"
+
+
+def test_exam_has_calendar_and_telegram(tmp_path):
+    db, sheets, calendar, telegram, router = make_router(tmp_path)
+    item = notice(title="Database Systems Exam")
+    item.category = NoticeCategory.EXAM
+    assert router.route("exam-1", item) == "eligible"
+    assert len(sheets.rows) == 1
+    assert len(calendar.events) == 1
     assert len(telegram.messages) == 1
-    assert router.last_action == "sheet+telegram"
+
+
+def test_general_event_has_calendar_without_telegram(tmp_path):
+    db, sheets, calendar, telegram, router = make_router(tmp_path)
+    item = notice(title="Technical Symposium")
+    item.category = NoticeCategory.GENERAL
+    assert router.route("event-1", item) == "eligible"
+    assert len(sheets.rows) == 1
+    assert len(calendar.events) == 1
+    assert len(telegram.messages) == 0
 
 
 def test_unclear_has_approval_request_only(tmp_path):

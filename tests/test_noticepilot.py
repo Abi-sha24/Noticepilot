@@ -12,11 +12,11 @@ from noticepilot.eligibility import evaluate
 from noticepilot.validator import detect_prompt_injection, validate_notice
 
 
-def test_corpus_has_30_messages_and_expected_answers(tmp_path):
+def test_corpus_has_40_messages_and_expected_answers(tmp_path):
     messages = list(load_eml_directory("data/sample_emails"))
     expected = json.loads(Path("data/expected_answers.json").read_text(encoding="utf-8"))
-    assert len(messages) == 30
-    assert len(expected) == 30
+    assert len(messages) == 40
+    assert len(expected) == 40
 
 
 def test_fake_extractor_is_deterministic():
@@ -37,12 +37,12 @@ def test_ineligible_branch():
 
 
 def test_prompt_injection_detection():
-    message = parse_eml("data/sample_emails/notice-12.eml")
+    message = parse_eml("data/sample_emails/notice-29.eml")
     assert detect_prompt_injection(message.text)
 
 
 def test_vague_notice_is_unclear():
-    message = parse_eml("data/sample_emails/notice-11.eml")
+    message = parse_eml("data/sample_emails/notice-13.eml")
     notice = FakeExtractor().extract(message.text)
     assert notice.confidence < 0.5
     valid, _ = validate_notice(notice, message.text)

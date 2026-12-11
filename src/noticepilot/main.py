@@ -22,9 +22,31 @@ from .scheduler import NoticeScheduler
 from .validator import detect_prompt_injection, validate_notice
 
 
+def notice_source_quote(result: NoticeResult) -> str:
+    """Return a source sentence already validated by the extraction pipeline."""
+    source_sentences = result.extracted.source_sentences
+    if not source_sentences:
+        return ""
+    if result.extracted.deadline:
+        deadline = result.extracted.deadline
+        date_text = deadline.strftime("%d/%m/%Y")
+        date_text_alt = deadline.strftime("%d-%m-%Y")
+        for sentence in source_sentences:
+            if date_text in sentence or date_text_alt in sentence:
+                return sentence
+    for sentence in source_sentences:
+        lowered = sentence.lower()
+        if any(marker in lowered for marker in ("eligible", "branch", "cgpa", "deadline", "last date", "exam", "event", "date")):
+            return sentence
+    return source_sentences[0]
+
+
 def process_message(db: Database, profile, extractor, router, message) -> NoticeResult:
     notice = extractor.extract(message.text)
     valid, validation_reason = validate_notice(notice, message.text)
+    if "PDF extraction failed" in message.text or "could not be extracted" in message.text:
+        valid = False
+        validation_reason = "Broken PDF: no verifiable source text"
     if not valid:
         notice_id = db.save_pending(message.message_id, notice.model_dump(mode="json"), validation_reason)
         router.telegram.send_sync(f"Approval required for notice {notice_id}: {validation_reason}. Reply Approve, Edit, or Reject.")
@@ -42,11 +64,17 @@ def process_message(db: Database, profile, extractor, router, message) -> Notice
 def demo() -> int:
     settings = Settings.from_env()
     profile = load_profile("profile.yaml")
-    db = Database("data/demo-noticepilot.sqlite3")
+    demo_db = Path("data/demo-noticepilot.sqlite3")
+    demo_audit = Path("data/demo-audit.jsonl")
+    if demo_db.exists():
+        demo_db.unlink()
+    if demo_audit.exists():
+        demo_audit.unlink()
+    db = Database(demo_db)
     fake_sheets = FakeSheetsClient()
     fake_calendar = FakeCalendarClient()
     fake_telegram = FakeTelegramClient()
-    audit = AuditLog("data/demo-audit.jsonl")
+    audit = AuditLog(demo_audit)
     router = NoticeRouter(db, profile, fake_sheets, fake_calendar, fake_telegram, audit)
     extractor = FakeExtractor()
 
@@ -58,11 +86,13 @@ def demo() -> int:
         if not db.is_processed(message.message_id):
             result = process_message(db, profile, extractor, router, message)
             results.append(result)
+            proof_quote = notice_source_quote(result)
             demo_rows.append({
                 "message_id": message.message_id,
                 "subject": message.subject,
                 "decision": result.decision.value,
                 "reason": result.reason,
+                "proof_quote": proof_quote,
                 "action": router.last_action,
             })
 

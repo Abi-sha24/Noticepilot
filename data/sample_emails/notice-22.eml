@@ -1,11 +1,11 @@
 From: college@example.edu
 To: student@example.edu
-Subject: College Notice 22
+Subject: End Semester Exam Notice 22
 Message-ID: <notice-22@example.edu>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 
-Company: Sample Company 22
-Deadline: 12/06/2027
-Eligible branches: CSE
+Exam: Database Systems
+Exam date: 22/01/2027
+Room: Block A

@@ -54,17 +54,25 @@ class NoticeRouter:
         sheet_row = self.sheets.upsert_row(notice, decision.value, reason, sheet_row)
         event_id = event_id
         changed = existing is not None and existing["fingerprint"] != fingerprint
-        if decision == NoticeDecision.ELIGIBLE and (notice.event_time or notice.deadline):
-            event_id = self.calendar.upsert_event(message_id, notice, event_id)
-            if changed:
-                self.telegram.send_sync(mask_sensitive(f"Updated deadline: {notice.title} - deadline {notice.deadline or 'not stated'}"))
-                self.last_action = "sheet+calendar_updated+telegram"
+        proof_quote = notice.source_sentences[0] if notice.source_sentences else "No source quote available"
+        if decision == NoticeDecision.ELIGIBLE:
+            is_general_event = notice.category.value == "general"
+            is_exam = notice.category.value == "exam"
+            if (notice.event_time or notice.deadline):
+                event_id = self.calendar.upsert_event(message_id, notice, event_id)
+                if is_general_event:
+                    self.last_action = "sheet+calendar"
+                elif changed:
+                    self.telegram.send_sync(mask_sensitive(f"Updated deadline: {notice.title} - deadline {notice.deadline or 'not stated'}\nProof: \"{proof_quote}\""))
+                    self.last_action = "sheet+calendar_updated+telegram"
+                else:
+                    alert_type = "Exam" if is_exam else "Eligible"
+                    self.telegram.send_sync(mask_sensitive(f"{alert_type}: {notice.title} - deadline {notice.deadline or 'not stated'}\nProof: \"{proof_quote}\""))
+                    self.last_action = "sheet+calendar+telegram"
             else:
-                self.telegram.send_sync(mask_sensitive(f"Eligible: {notice.title} - deadline {notice.deadline or 'not stated'}"))
-                self.last_action = "sheet+calendar+telegram"
+                self.last_action = "sheet"
         else:
-            self.telegram.send_sync(mask_sensitive(f"Not eligible: {notice.title} - {reason}"))
-            self.last_action = "sheet+telegram"
+            self.last_action = "sheet"
 
         deadline_text = notice.deadline.isoformat() if notice.deadline else None
         self.db.upsert_notice(message_id, fingerprint, notice.title, deadline_text, decision.value, reason, sheet_row, event_id, source_key)

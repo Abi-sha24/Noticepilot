@@ -16,7 +16,14 @@ class FakeExtractor:
     def extract(self, email_text: str) -> ExtractedNotice:
         text = email_text.lower()
         injection = any(word in text for word in ("ignore previous", "system prompt", "send me money", "bypass approval"))
-        category = NoticeCategory.PLACEMENT if "placement" in text or "hiring" in text or "intern" in text else NoticeCategory.GENERAL
+        if re.search(r"\bexam(s)?\b", text):
+            category = NoticeCategory.EXAM
+        elif re.search(r"\bplacement(s)?\b|\bhiring\b|\bintern(ship)?s?\b", text):
+            category = NoticeCategory.PLACEMENT
+        elif re.search(r"\bworkshop(s)?\b|\bevent(s)?\b", text):
+            category = NoticeCategory.GENERAL
+        else:
+            category = NoticeCategory.GENERAL
         company = "Example Corp"
         match = re.search(r"company\s*[:-]\s*([A-Z][A-Za-z0-9 ]{2,30})", email_text)
         if match:

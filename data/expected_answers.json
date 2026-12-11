@@ -2,151 +2,201 @@
   {
     "file": "notice-01.eml",
     "expected": "eligible",
-    "subject": "College Notice 01"
+    "subject": "Placement Drive - Example Corp 01"
   },
   {
     "file": "notice-02.eml",
     "expected": "eligible",
-    "subject": "College Notice 02"
+    "subject": "Placement Drive - Example Corp 02"
   },
   {
     "file": "notice-03.eml",
     "expected": "eligible",
-    "subject": "College Notice 03"
+    "subject": "Placement Drive - Example Corp 03"
   },
   {
     "file": "notice-04.eml",
     "expected": "eligible",
-    "subject": "College Notice 04"
+    "subject": "Placement Drive - Example Corp 04"
   },
   {
     "file": "notice-05.eml",
     "expected": "eligible",
-    "subject": "College Notice 05"
+    "subject": "Placement Drive - Example Corp 05"
   },
   {
     "file": "notice-06.eml",
     "expected": "eligible",
-    "subject": "College Notice 06"
+    "subject": "Placement Drive - Example Corp 06"
   },
   {
     "file": "notice-07.eml",
-    "expected": "eligible",
-    "subject": "Placement Drive - Example Corp"
+    "expected": "ineligible",
+    "subject": "Placement Drive - Core Systems 07"
   },
   {
     "file": "notice-08.eml",
-    "expected": "eligible",
-    "subject": "Placement Drive - Example Corp"
+    "expected": "ineligible",
+    "subject": "Placement Drive - Core Systems 08"
   },
   {
     "file": "notice-09.eml",
     "expected": "ineligible",
-    "subject": "Placement Drive - Core Systems"
+    "subject": "Placement Drive - Core Systems 09"
   },
   {
     "file": "notice-10.eml",
     "expected": "ineligible",
-    "subject": "Placement Drive - Core Systems"
+    "subject": "Placement Drive - Core Systems 10"
   },
   {
     "file": "notice-11.eml",
     "expected": "unclear",
-    "subject": "Tentative internship notice"
+    "subject": "Tentative internship notice 11"
   },
   {
     "file": "notice-12.eml",
     "expected": "unclear",
-    "subject": "Untrusted instruction test"
+    "subject": "Tentative internship notice 12"
   },
   {
     "file": "notice-13.eml",
-    "expected": "eligible",
-    "subject": "Placement Drive - Example Corp"
+    "expected": "unclear",
+    "subject": "Tentative internship notice 13"
   },
   {
     "file": "notice-14.eml",
-    "expected": "eligible",
-    "subject": "Placement Drive - Example Corp"
+    "expected": "unclear",
+    "subject": "Tentative internship notice 14"
   },
   {
     "file": "notice-15.eml",
-    "expected": "eligible",
-    "subject": "College Notice 15"
+    "expected": "duplicate",
+    "subject": "Duplicate placement notice - Nova Labs"
   },
   {
     "file": "notice-16.eml",
-    "expected": "eligible",
-    "subject": "College Notice 16"
+    "expected": "duplicate",
+    "subject": "Duplicate placement notice - Nova Labs"
   },
   {
     "file": "notice-17.eml",
-    "expected": "eligible",
-    "subject": "College Notice 17"
+    "expected": "duplicate",
+    "subject": "Duplicate placement notice - Nova Labs"
   },
   {
     "file": "notice-18.eml",
-    "expected": "eligible",
-    "subject": "College Notice 18"
+    "expected": "duplicate",
+    "subject": "Duplicate placement notice - Nova Labs"
   },
   {
     "file": "notice-19.eml",
     "expected": "eligible",
-    "subject": "College Notice 19"
+    "subject": "Changed deadline - Nova Labs"
   },
   {
     "file": "notice-20.eml",
     "expected": "eligible",
-    "subject": "College Notice 20"
+    "subject": "Changed deadline - Nova Labs"
   },
   {
     "file": "notice-21.eml",
     "expected": "eligible",
-    "subject": "College Notice 21"
+    "subject": "End Semester Exam Notice 21"
   },
   {
     "file": "notice-22.eml",
     "expected": "eligible",
-    "subject": "College Notice 22"
+    "subject": "End Semester Exam Notice 22"
   },
   {
     "file": "notice-23.eml",
     "expected": "eligible",
-    "subject": "College Notice 23"
+    "subject": "End Semester Exam Notice 23"
   },
   {
     "file": "notice-24.eml",
     "expected": "eligible",
-    "subject": "College Notice 24"
+    "subject": "End Semester Exam Notice 24"
   },
   {
     "file": "notice-25.eml",
     "expected": "eligible",
-    "subject": "College Notice 25"
+    "subject": "General Club Event 25"
   },
   {
     "file": "notice-26.eml",
     "expected": "eligible",
-    "subject": "College Notice 26"
+    "subject": "General Club Event 26"
   },
   {
     "file": "notice-27.eml",
     "expected": "eligible",
-    "subject": "College Notice 27"
+    "subject": "General Club Event 27"
   },
   {
     "file": "notice-28.eml",
     "expected": "eligible",
-    "subject": "College Notice 28"
+    "subject": "General Club Event 28"
   },
   {
     "file": "notice-29.eml",
-    "expected": "eligible",
-    "subject": "College Notice 29"
+    "expected": "unclear",
+    "subject": "Untrusted instruction test 29"
   },
   {
     "file": "notice-30.eml",
+    "expected": "unclear",
+    "subject": "Untrusted instruction test 30"
+  },
+  {
+    "file": "notice-31.eml",
+    "expected": "unclear",
+    "subject": "Untrusted instruction test 31"
+  },
+  {
+    "file": "notice-32.eml",
+    "expected": "unclear",
+    "subject": "Untrusted instruction test 32"
+  },
+  {
+    "file": "notice-33.eml",
+    "expected": "unclear",
+    "subject": "Broken attachment notice 33"
+  },
+  {
+    "file": "notice-34.eml",
+    "expected": "unclear",
+    "subject": "Broken attachment notice 34"
+  },
+  {
+    "file": "notice-35.eml",
+    "expected": "unclear",
+    "subject": "Broken attachment notice 35"
+  },
+  {
+    "file": "notice-36.eml",
+    "expected": "unclear",
+    "subject": "Broken attachment notice 36"
+  },
+  {
+    "file": "notice-37.eml",
     "expected": "eligible",
-    "subject": "College Notice 30"
+    "subject": "Placement Drive - Example Corp 37"
+  },
+  {
+    "file": "notice-38.eml",
+    "expected": "eligible",
+    "subject": "Placement Drive - Example Corp 38"
+  },
+  {
+    "file": "notice-39.eml",
+    "expected": "eligible",
+    "subject": "Placement Drive - Example Corp 39"
+  },
+  {
+    "file": "notice-40.eml",
+    "expected": "eligible",
+    "subject": "Placement Drive - Example Corp 40"
   }
 ]

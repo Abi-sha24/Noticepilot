@@ -1,11 +1,12 @@
 From: college@example.edu
 To: student@example.edu
-Subject: College Notice 20
+Subject: Changed deadline - Nova Labs
 Message-ID: <notice-20@example.edu>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 
-Company: Sample Company 20
-Deadline: 10/06/2027
-Eligible branches: CSE
+Company: Nova Labs
+Eligible branches: CSE, IT
+Deadline: 29/12/2026
+Changed deadline notice.

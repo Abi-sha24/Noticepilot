@@ -1,11 +1,11 @@
 From: college@example.edu
 To: student@example.edu
-Subject: College Notice 25
+Subject: General Club Event 25
 Message-ID: <notice-25@example.edu>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 
-Company: Sample Company 25
-Deadline: 15/06/2027
-Eligible branches: CSE
+Event: Technical Symposium
+Event date: 04/02/2027
+Venue: Main Auditorium

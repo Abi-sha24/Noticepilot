@@ -27,6 +27,7 @@ for index, (status, row) in enumerate(status_rows, start=1):
         f'<td><span class="badge {status}">{html.escape(status)}</span></td>'
         f'<td>{html.escape(action)}</td>'
         f'<td>{html.escape(row["reason"])}</td>'
+        f'<td><blockquote>{html.escape(row.get("proof_quote") or "No automatic action")}</blockquote></td>'
         '</tr>'
     )
 
@@ -61,7 +62,7 @@ main{{padding:26px 0 44px}} .summary{{display:grid;grid-template-columns:repeat(
 @media(max-width:460px){{.header-inner,main{{width:min(1180px,calc(100% - 24px))}} h1{{font-size:28px}} .summary{{gap:8px}} .metric{{min-height:100px;padding:13px}} .metric strong{{font-size:30px}}}}
 </style>
 </head>
-<body><div class="shell"><header><div class="header-inner"><div class="brand"><div class="mark">NP</div><div><h1>NoticePilot</h1><div class="mode">{html.escape(run["mode"])} - {len(run["rows"])} synthetic emails</div></div></div><div class="run-label">Autopilot review<br>Actual run</div></div></header>
+<body><div class="shell"><header><div class="header-inner"><div class="brand"><div class="mark">NP</div><div><h1>NoticePilot</h1></div></div><div class="run-label">Autopilot review<br>Actual run</div></div></header>
 <main>
 <section class="summary" aria-label="Run summary">
 <div class="metric"><strong>{run["new_notices"]}</strong><span>Email inputs</span></div>
@@ -71,7 +72,7 @@ main{{padding:26px 0 44px}} .summary{{display:grid;grid-template-columns:repeat(
 </section>
 <section class="status-strip" aria-label="Routing breakdown">{status_cards}</section>
 <section class="panel"><div class="panel-head"><h2>Per-email routing</h2><div class="tools"><input id="search" type="search" placeholder="Search notice or action" aria-label="Search routing results"><div class="filters"><button class="active" data-filter="all">All</button><button data-filter="eligible">Eligible</button><button data-filter="ineligible">Ineligible</button><button data-filter="unclear">Unclear</button><button data-filter="duplicate">Duplicate</button></div></div></div>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>Notice</th><th>Routing</th><th>Action</th><th>Reason</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Notice</th><th>Routing</th><th>Action</th><th>Reason</th><th>Proof quote</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 </main></div>
 <script>
 const filters=document.querySelectorAll('.filters button');

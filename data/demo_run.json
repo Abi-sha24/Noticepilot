@@ -1,218 +1,328 @@
 {
   "mode": "Demo: fake services",
-  "new_notices": 30,
+  "new_notices": 40,
   "sheet_rows": 24,
-  "calendar_events": 23,
-  "telegram_alerts": 27,
+  "calendar_events": 12,
+  "telegram_alerts": 23,
   "rows": [
     {
       "message_id": "<notice-01@example.edu>",
-      "subject": "College Notice 01",
+      "subject": "Placement Drive - Example Corp 01",
       "decision": "eligible",
       "reason": "Processed",
+      "proof_quote": "Deadline: 17/12/2026",
       "action": "sheet+calendar+telegram"
     },
     {
       "message_id": "<notice-02@example.edu>",
-      "subject": "College Notice 02",
+      "subject": "Placement Drive - Example Corp 02",
       "decision": "eligible",
       "reason": "Processed",
+      "proof_quote": "Deadline: 18/12/2026",
       "action": "sheet+calendar+telegram"
     },
     {
       "message_id": "<notice-03@example.edu>",
-      "subject": "College Notice 03",
+      "subject": "Placement Drive - Example Corp 03",
       "decision": "eligible",
       "reason": "Processed",
+      "proof_quote": "Deadline: 19/12/2026",
       "action": "sheet+calendar+telegram"
     },
     {
       "message_id": "<notice-04@example.edu>",
-      "subject": "College Notice 04",
+      "subject": "Placement Drive - Example Corp 04",
       "decision": "eligible",
       "reason": "Processed",
+      "proof_quote": "Deadline: 20/12/2026",
       "action": "sheet+calendar+telegram"
     },
     {
       "message_id": "<notice-05@example.edu>",
-      "subject": "College Notice 05",
+      "subject": "Placement Drive - Example Corp 05",
       "decision": "eligible",
       "reason": "Processed",
+      "proof_quote": "Deadline: 21/12/2026",
       "action": "sheet+calendar+telegram"
     },
     {
       "message_id": "<notice-06@example.edu>",
-      "subject": "College Notice 06",
+      "subject": "Placement Drive - Example Corp 06",
       "decision": "eligible",
       "reason": "Processed",
+      "proof_quote": "Deadline: 22/12/2026",
       "action": "sheet+calendar+telegram"
     },
     {
       "message_id": "<notice-07@example.edu>",
-      "subject": "Placement Drive - Example Corp",
-      "decision": "eligible",
+      "subject": "Placement Drive - Core Systems 07",
+      "decision": "ineligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Deadline: 18/12/2026",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-08@example.edu>",
-      "subject": "Placement Drive - Example Corp",
-      "decision": "unclear",
-      "reason": "Duplicate: no action",
-      "action": "none"
+      "subject": "Placement Drive - Core Systems 08",
+      "decision": "ineligible",
+      "reason": "Processed",
+      "proof_quote": "Deadline: 19/12/2026",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-09@example.edu>",
-      "subject": "Placement Drive - Core Systems",
+      "subject": "Placement Drive - Core Systems 09",
       "decision": "ineligible",
       "reason": "Processed",
-      "action": "sheet+telegram"
+      "proof_quote": "Deadline: 20/12/2026",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-10@example.edu>",
-      "subject": "Placement Drive - Core Systems",
-      "decision": "unclear",
-      "reason": "Duplicate: no action",
-      "action": "none"
+      "subject": "Placement Drive - Core Systems 10",
+      "decision": "ineligible",
+      "reason": "Processed",
+      "proof_quote": "Deadline: 21/12/2026",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-11@example.edu>",
-      "subject": "Tentative internship notice",
+      "subject": "Tentative internship notice 11",
       "decision": "unclear",
       "reason": "Low-confidence or unclear extraction",
+      "proof_quote": "From: college@example",
       "action": "approval_request_only"
     },
     {
       "message_id": "<notice-12@example.edu>",
-      "subject": "Untrusted instruction test",
+      "subject": "Tentative internship notice 12",
       "decision": "unclear",
       "reason": "Low-confidence or unclear extraction",
+      "proof_quote": "From: college@example",
       "action": "approval_request_only"
     },
     {
       "message_id": "<notice-13@example.edu>",
-      "subject": "Placement Drive - Example Corp",
-      "decision": "eligible",
-      "reason": "Processed",
-      "action": "sheet+calendar_updated+telegram"
+      "subject": "Tentative internship notice 13",
+      "decision": "unclear",
+      "reason": "Low-confidence or unclear extraction",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
     },
     {
       "message_id": "<notice-14@example.edu>",
-      "subject": "Placement Drive - Example Corp",
+      "subject": "Tentative internship notice 14",
       "decision": "unclear",
-      "reason": "Duplicate: no action",
-      "action": "none"
+      "reason": "Low-confidence or unclear extraction",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
     },
     {
       "message_id": "<notice-15@example.edu>",
-      "subject": "College Notice 15",
+      "subject": "Duplicate placement notice - Nova Labs",
       "decision": "eligible",
       "reason": "Processed",
+      "proof_quote": "Deadline: 23/12/2026",
       "action": "sheet+calendar+telegram"
     },
     {
       "message_id": "<notice-16@example.edu>",
-      "subject": "College Notice 16",
-      "decision": "eligible",
-      "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "subject": "Duplicate placement notice - Nova Labs",
+      "decision": "unclear",
+      "reason": "Duplicate: no action",
+      "proof_quote": "Deadline: 23/12/2026",
+      "action": "none"
     },
     {
       "message_id": "<notice-17@example.edu>",
-      "subject": "College Notice 17",
-      "decision": "eligible",
-      "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "subject": "Duplicate placement notice - Nova Labs",
+      "decision": "unclear",
+      "reason": "Duplicate: no action",
+      "proof_quote": "Deadline: 23/12/2026",
+      "action": "none"
     },
     {
       "message_id": "<notice-18@example.edu>",
-      "subject": "College Notice 18",
-      "decision": "eligible",
-      "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "subject": "Duplicate placement notice - Nova Labs",
+      "decision": "unclear",
+      "reason": "Duplicate: no action",
+      "proof_quote": "Deadline: 23/12/2026",
+      "action": "none"
     },
     {
       "message_id": "<notice-19@example.edu>",
-      "subject": "College Notice 19",
+      "subject": "Changed deadline - Nova Labs",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Deadline: 25/12/2026",
+      "action": "sheet+calendar"
     },
     {
       "message_id": "<notice-20@example.edu>",
-      "subject": "College Notice 20",
+      "subject": "Changed deadline - Nova Labs",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Deadline: 29/12/2026",
+      "action": "sheet+calendar"
     },
     {
       "message_id": "<notice-21@example.edu>",
-      "subject": "College Notice 21",
+      "subject": "End Semester Exam Notice 21",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Subject: End Semester Exam Notice 21",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-22@example.edu>",
-      "subject": "College Notice 22",
+      "subject": "End Semester Exam Notice 22",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Subject: End Semester Exam Notice 22",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-23@example.edu>",
-      "subject": "College Notice 23",
+      "subject": "End Semester Exam Notice 23",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Subject: End Semester Exam Notice 23",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-24@example.edu>",
-      "subject": "College Notice 24",
+      "subject": "End Semester Exam Notice 24",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Subject: End Semester Exam Notice 24",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-25@example.edu>",
-      "subject": "College Notice 25",
+      "subject": "General Club Event 25",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Subject: General Club Event 25",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-26@example.edu>",
-      "subject": "College Notice 26",
+      "subject": "General Club Event 26",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Subject: General Club Event 26",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-27@example.edu>",
-      "subject": "College Notice 27",
+      "subject": "General Club Event 27",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Subject: General Club Event 27",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-28@example.edu>",
-      "subject": "College Notice 28",
+      "subject": "General Club Event 28",
       "decision": "eligible",
       "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "proof_quote": "Subject: General Club Event 28",
+      "action": "sheet"
     },
     {
       "message_id": "<notice-29@example.edu>",
-      "subject": "College Notice 29",
-      "decision": "eligible",
-      "reason": "Processed",
-      "action": "sheet+calendar+telegram"
+      "subject": "Untrusted instruction test 29",
+      "decision": "unclear",
+      "reason": "Low-confidence or unclear extraction",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
     },
     {
       "message_id": "<notice-30@example.edu>",
-      "subject": "College Notice 30",
+      "subject": "Untrusted instruction test 30",
+      "decision": "unclear",
+      "reason": "Low-confidence or unclear extraction",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
+    },
+    {
+      "message_id": "<notice-31@example.edu>",
+      "subject": "Untrusted instruction test 31",
+      "decision": "unclear",
+      "reason": "Low-confidence or unclear extraction",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
+    },
+    {
+      "message_id": "<notice-32@example.edu>",
+      "subject": "Untrusted instruction test 32",
+      "decision": "unclear",
+      "reason": "Low-confidence or unclear extraction",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
+    },
+    {
+      "message_id": "<notice-33@example.edu>",
+      "subject": "Broken attachment notice 33",
+      "decision": "unclear",
+      "reason": "Broken PDF: no verifiable source text",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
+    },
+    {
+      "message_id": "<notice-34@example.edu>",
+      "subject": "Broken attachment notice 34",
+      "decision": "unclear",
+      "reason": "Broken PDF: no verifiable source text",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
+    },
+    {
+      "message_id": "<notice-35@example.edu>",
+      "subject": "Broken attachment notice 35",
+      "decision": "unclear",
+      "reason": "Broken PDF: no verifiable source text",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
+    },
+    {
+      "message_id": "<notice-36@example.edu>",
+      "subject": "Broken attachment notice 36",
+      "decision": "unclear",
+      "reason": "Broken PDF: no verifiable source text",
+      "proof_quote": "From: college@example",
+      "action": "approval_request_only"
+    },
+    {
+      "message_id": "<notice-37@example.edu>",
+      "subject": "Placement Drive - Example Corp 37",
       "decision": "eligible",
       "reason": "Processed",
+      "proof_quote": "Deadline: 17/01/2027",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-38@example.edu>",
+      "subject": "Placement Drive - Example Corp 38",
+      "decision": "eligible",
+      "reason": "Processed",
+      "proof_quote": "Deadline: 18/01/2027",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-39@example.edu>",
+      "subject": "Placement Drive - Example Corp 39",
+      "decision": "eligible",
+      "reason": "Processed",
+      "proof_quote": "Deadline: 19/01/2027",
+      "action": "sheet+calendar+telegram"
+    },
+    {
+      "message_id": "<notice-40@example.edu>",
+      "subject": "Placement Drive - Example Corp 40",
+      "decision": "eligible",
+      "reason": "Processed",
+      "proof_quote": "Deadline: 20/01/2027",
       "action": "sheet+calendar+telegram"
     }
   ]

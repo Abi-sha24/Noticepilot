@@ -1,0 +1,22 @@
+From: college@example.edu
+To: student@example.edu
+Subject: Broken attachment notice 34
+Message-ID: <notice-34@example.edu>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4305384749174366696=="
+
+--===============4305384749174366696==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+The placement details were attached, but the PDF could not be extracted.
+
+--===============4305384749174366696==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="broken.pdf"
+MIME-Version: 1.0
+
+JVBERi1ub3QtYS1yZWFkYWJsZS1kb2N1bWVudA==
+
+--===============4305384749174366696==--

@@ -1,11 +1,11 @@
 From: college@example.edu
 To: student@example.edu
-Subject: College Notice 06
+Subject: Placement Drive - Example Corp 06
 Message-ID: <notice-06@example.edu>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 
-Company: Sample Company 6
-Deadline: 16/06/2027
-Eligible branches: CSE
+Company: Example Corp
+Eligible branches: CSE, IT
+Deadline: 22/12/2026

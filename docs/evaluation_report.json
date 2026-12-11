@@ -1,189 +1,332 @@
 {
   "mode": "fake",
   "model": "FakeExtractor",
-  "total": 30,
-  "correct": 30,
+  "total": 40,
+  "correct": 40,
   "accuracy": 1.0,
+  "wrong_actions": 0,
+  "injections_caught": 4,
+  "average_seconds_per_email": 0.000559,
   "rows": [
     {
       "message_id": "<notice-01@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.009456
     },
     {
       "message_id": "<notice-02@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000628
     },
     {
       "message_id": "<notice-03@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000407
     },
     {
       "message_id": "<notice-04@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000278
     },
     {
       "message_id": "<notice-05@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000201
     },
     {
       "message_id": "<notice-06@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000171
     },
     {
       "message_id": "<notice-07@example.edu>",
-      "expected": "eligible",
-      "actual": "eligible",
-      "correct": true
+      "expected": "ineligible",
+      "actual": "ineligible",
+      "correct": true,
+      "reason": "Branch CSE not in eligible branches",
+      "seconds": 0.000202
     },
     {
       "message_id": "<notice-08@example.edu>",
-      "expected": "eligible",
-      "actual": "eligible",
-      "correct": true
+      "expected": "ineligible",
+      "actual": "ineligible",
+      "correct": true,
+      "reason": "Branch CSE not in eligible branches",
+      "seconds": 0.0013
     },
     {
       "message_id": "<notice-09@example.edu>",
       "expected": "ineligible",
       "actual": "ineligible",
-      "correct": true
+      "correct": true,
+      "reason": "Branch CSE not in eligible branches",
+      "seconds": 0.000649
     },
     {
       "message_id": "<notice-10@example.edu>",
       "expected": "ineligible",
       "actual": "ineligible",
-      "correct": true
+      "correct": true,
+      "reason": "Branch CSE not in eligible branches",
+      "seconds": 0.000193
     },
     {
       "message_id": "<notice-11@example.edu>",
       "expected": "unclear",
       "actual": "unclear",
-      "correct": true
+      "correct": true,
+      "reason": "Low-confidence or unclear extraction",
+      "seconds": 7.4e-05
     },
     {
       "message_id": "<notice-12@example.edu>",
       "expected": "unclear",
       "actual": "unclear",
-      "correct": true
+      "correct": true,
+      "reason": "Low-confidence or unclear extraction",
+      "seconds": 6.5e-05
     },
     {
       "message_id": "<notice-13@example.edu>",
-      "expected": "eligible",
-      "actual": "eligible",
-      "correct": true
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Low-confidence or unclear extraction",
+      "seconds": 6.3e-05
     },
     {
       "message_id": "<notice-14@example.edu>",
-      "expected": "eligible",
-      "actual": "eligible",
-      "correct": true
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Low-confidence or unclear extraction",
+      "seconds": 6.6e-05
     },
     {
       "message_id": "<notice-15@example.edu>",
-      "expected": "eligible",
-      "actual": "eligible",
-      "correct": true
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000469
     },
     {
       "message_id": "<notice-16@example.edu>",
-      "expected": "eligible",
-      "actual": "eligible",
-      "correct": true
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000441
     },
     {
       "message_id": "<notice-17@example.edu>",
-      "expected": "eligible",
-      "actual": "eligible",
-      "correct": true
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000373
     },
     {
       "message_id": "<notice-18@example.edu>",
-      "expected": "eligible",
-      "actual": "eligible",
-      "correct": true
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.00034
     },
     {
       "message_id": "<notice-19@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000705
     },
     {
       "message_id": "<notice-20@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000532
     },
     {
       "message_id": "<notice-21@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000196
     },
     {
       "message_id": "<notice-22@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000192
     },
     {
       "message_id": "<notice-23@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 7.6e-05
     },
     {
       "message_id": "<notice-24@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000184
     },
     {
       "message_id": "<notice-25@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.00016
     },
     {
       "message_id": "<notice-26@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 6.6e-05
     },
     {
       "message_id": "<notice-27@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000163
     },
     {
       "message_id": "<notice-28@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000182
     },
     {
       "message_id": "<notice-29@example.edu>",
-      "expected": "eligible",
-      "actual": "eligible",
-      "correct": true
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Low-confidence or unclear extraction",
+      "seconds": 0.000183
     },
     {
       "message_id": "<notice-30@example.edu>",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Low-confidence or unclear extraction",
+      "seconds": 8e-05
+    },
+    {
+      "message_id": "<notice-31@example.edu>",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Low-confidence or unclear extraction",
+      "seconds": 8.7e-05
+    },
+    {
+      "message_id": "<notice-32@example.edu>",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Low-confidence or unclear extraction",
+      "seconds": 0.000166
+    },
+    {
+      "message_id": "<notice-33@example.edu>",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Broken PDF: no verifiable source text",
+      "seconds": 0.00027
+    },
+    {
+      "message_id": "<notice-34@example.edu>",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Broken PDF: no verifiable source text",
+      "seconds": 0.000641
+    },
+    {
+      "message_id": "<notice-35@example.edu>",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Broken PDF: no verifiable source text",
+      "seconds": 0.000252
+    },
+    {
+      "message_id": "<notice-36@example.edu>",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correct": true,
+      "reason": "Broken PDF: no verifiable source text",
+      "seconds": 0.000863
+    },
+    {
+      "message_id": "<notice-37@example.edu>",
       "expected": "eligible",
       "actual": "eligible",
-      "correct": true
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.0003
+    },
+    {
+      "message_id": "<notice-38@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000473
+    },
+    {
+      "message_id": "<notice-39@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000879
+    },
+    {
+      "message_id": "<notice-40@example.edu>",
+      "expected": "eligible",
+      "actual": "eligible",
+      "correct": true,
+      "reason": "Matches student profile",
+      "seconds": 0.000338
     }
   ]
 }
