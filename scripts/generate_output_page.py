@@ -50,7 +50,7 @@ page = f'''<!doctype html>
 <div class="metric"><strong>{run["telegram_alerts"]}</strong><span>Telegram alerts</span></div>
 </section>
 <section class="status-strip" aria-label="Routing breakdown">{status_cards}</section>
-<section class="judge-grid" aria-label="Hackathon evaluation summary">
+<section class="judge-grid proof-grid" aria-label="Hackathon evaluation summary">
   <article class="panel proof-panel">
     <div class="panel-head"><div class="panel-heading"><h2>Measured proof</h2><p>{html.escape(report["mode"])} model evaluation</p></div></div>
     <div class="proof-metrics">
@@ -58,14 +58,6 @@ page = f'''<!doctype html>
       <div><strong>{report["correct"]}/{report["total"]}</strong><span>Correct cases</span></div>
       <div><strong>{report["wrong_actions"]}</strong><span>Wrong actions</span></div>
       <div><strong>{report["injections_caught"]}</strong><span>Injections caught</span></div>
-    </div>
-  </article>
-  <article class="panel submission-panel">
-    <div class="panel-head"><div class="panel-heading"><h2>Why it fits Autopilot</h2><p>Beyond a chat response</p></div></div>
-    <div class="submission-copy">
-      <p><strong>Problem:</strong> Students miss placement, exam, and event deadlines while switching between email, sheets, calendars, and Telegram.</p>
-      <p><strong>Loop:</strong> Gmail label → masked text → strict model JSON → code verification → eligibility → approved actions → SQLite memory.</p>
-      <p><strong>Real-world value:</strong> Replaces repeated notice triage with routed Sheet, Calendar, and Telegram outcomes.</p>
     </div>
   </article>
 </section>

@@ -363,6 +363,7 @@ blockquote {
   margin-bottom: 12px;
 }
 
+.proof-grid { grid-template-columns: 1fr; }
 .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .proof-metrics {
